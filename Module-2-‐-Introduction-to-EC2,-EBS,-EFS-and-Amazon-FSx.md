@@ -47,4 +47,24 @@ _Tasks To Be Performed:_ 1. Create an instance in the US-East-1 (N. Virginia) re
 ![image](https://github.com/user-attachments/assets/c4e7de13-01d1-4fdf-b993-1d51460dd9c0)
 
 
+# Assignments 2- EBS
+
+_Problem Statement:_ You work for XYZ Corporation. Your corporation wants to launch a new web-based application using AWS Virtual Machines. Configure the resources accordingly with appropriate storage for the tasks. 
+
+_Tasks To Be Performed:_ 1. Launch a Linux EC2 instance. 2. Create an EBS volume with 20 GB of storage and attach it to the created EC2 instance. 3. Resize the attached volume and make sure it reflects in the connected instance
+
+_Solution_
+
+![image](https://github.com/user-attachments/assets/d5c52385-97d0-49e0-883e-54f3cf6cc791)
+
+1. Launch a Linux EC2 Instance
+* Go to AWS Console → EC2 → Launch Instance
+* Name: Linux-Web-Instance
+* AMI: Amazon Linux 2 (or Ubuntu if preferred)
+* Instance Type: t2.micro
+* Key Pair: Create or choose an existing key
+* Network Settings:
+* Allow SSH (Port 22), HTTP (Port 80)
+* Storage: Default Root Volume (8GB gp2)
+* Launch the instance
 
