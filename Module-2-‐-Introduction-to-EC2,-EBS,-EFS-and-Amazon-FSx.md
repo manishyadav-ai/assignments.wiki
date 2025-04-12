@@ -1,4 +1,4 @@
-**Assignments 1- EC2**
+# **Assignments 1- EC2**
 
 _Problem Statement:_ You work for XYZ Corporation. Your corporation wants to launch a new web-based application using AWS Virtual Machines. Configure the resources accordingly for the tasks. 
 
@@ -10,35 +10,35 @@ _Tasks To Be Performed:_ 1. Create an instance in the US-East-1 (N. Virginia) re
 ![image](https://github.com/user-attachments/assets/631ac7ec-f7c3-47ac-8dd5-1e656301f954)
 
 1. Login to AWS Console
-Go to https://console.aws.amazon.com/
-Switch to region: US East (N. Virginia) (us-east-1)
+* Go to https://console.aws.amazon.com/
+* Switch to region: US East (N. Virginia) (us-east-1)
 
 2. Launch EC2 Instance
-Go to EC2 Dashboard → “Launch Instance”
-Name: WebServer-1
-AMI: Ubuntu Server 20.04 LTS (Free Tier Eligible)
-Instance Type: t2.micro (Free Tier)
-Key Pair: Create new or use existing key for SSH access
-Network Settings:
-Allow SSH (port 22) and HTTP (port 80) in the Security Group
-Storage: Default 8GB gp2 (or adjust as needed)
-Launch the instance
+* Go to EC2 Dashboard → “Launch Instance”
+* Name: WebServer-1
+* AMI: Ubuntu Server 20.04 LTS (Free Tier Eligible)
+* Instance Type: t2.micro (Free Tier)
+* Key Pair: Create new or use existing key for SSH access
+* Network Settings:
+* Allow SSH (port 22) and HTTP (port 80) in the Security Group
+* Storage: Default 8GB gp2 (or adjust as needed)
+* Launch the instance
 
 3. Connect to the EC2 Instance
 
 4. Install NGINX Web Server
-sudo apt update
-sudo apt install nginx -y
-verify 
-sudo systemctl status nginx
+* sudo apt update
+* sudo apt install nginx -y
+* verify 
+* sudo systemctl status nginx
 
 5. Replace Default Web Page
-echo "Hello World" | sudo tee /var/www/html/index.html
+* echo "Hello World" | sudo tee /var/www/html/index.html
 
 6. Test the Setup
-Open your browser
-Visit: http://<Public-IP>
-You should see: Hello World
+* Open your browser
+* Visit: http://<Public-IP>
+* You should see: Hello World
 
 ![image](https://github.com/user-attachments/assets/61b22985-edf7-4861-9b82-6829babc0b60)
 
