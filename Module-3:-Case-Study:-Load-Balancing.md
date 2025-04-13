@@ -18,7 +18,7 @@
 
 **Solution**
 
-![image](https://github.com/user-attachments/assets/839bf288-da85-4047-80cf-0bae50eaab00)
+<img src="https://github.com/user-attachments/assets/839bf288-da85-4047-80cf-0bae50eaab00" width="300"/>
 
 1. Create Application Load Balancer (ALB)
    * a. VPC & Subnets
@@ -41,5 +41,51 @@
      * /green.html → Green Target Group
      * /blue.html → Blue Target Group
      * /red.html → Red Target Group
+
+2. Launch EC2 Instances for Each Target Group
+   * Launch at least one EC2 in each group (Green, Blue, Red)
+   * Install a web server (Apache or Nginx)
+   * Upload a custom HTML page for each group:
+>      echo "<h1>This is GREEN server</h1>" > /var/www/html/green.html
+>      echo "<h1>This is BLUE server</h1>" > /var/www/html/blue.html
+>      echo "<h1>This is RED server</h1>" > /var/www/html/red.html
+   * Register instances in their respective Target Groups
+
+3. Configure Auto Scaling
+   * a. Launch Template / Configuration
+     * AMI: Use an AMI with your web server and content
+     * Instance Type: t2.micro (or as per need)
+     * Key Pair: Enable SSH
+     * Security Group: Allow HTTP (port 80)
+   * b. Auto Scaling Group
+     * Minimum: 2, Maximum: 6
+     * Subnets: At least two across AZs
+     * Attach to ALB Target Group
+     * Scaling Policy:
+     * Metric: CPU Utilization
+     * Target Threshold: e.g., Add instance at > 70%, remove at < 30%
+
+4. Setup Route 53
+   * a. Register a Domain
+     * From Route 53, register a domain (e.g., exampleapp.com)
+   * b. Create Hosted Zone
+     * Auto-created when domain is registered
+   * c. Create Record Set
+     * Type: A (Alias)
+     * Alias Target: Select your ALB DNS name
+
+![image](https://github.com/user-attachments/assets/3ff575d1-1aea-48e2-ada0-c29fe18e5c88)
+
+![image](https://github.com/user-attachments/assets/108e7e8a-83da-4320-b418-2ba29e88dbdf)
+
+![image](https://github.com/user-attachments/assets/a998c6d3-ba28-475e-bde1-a56379587ad8)
+
+![image](https://github.com/user-attachments/assets/42d18f76-7e76-4583-a6d9-e2108b18cde1)
+
+![image](https://github.com/user-attachments/assets/71eafb0e-3872-42ed-b386-58c1facef26e)
+
+![image](https://github.com/user-attachments/assets/6006ab28-01b3-46fc-a962-13b98ef079e6)
+
+
 
 
