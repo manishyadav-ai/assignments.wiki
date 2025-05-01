@@ -1,8 +1,8 @@
 Welcome to the assignments wiki!
 
-Module 2 ‐ Introduction to EC2, EBS, EFS and Amazon FSx
+# Module 2 ‐ Introduction to EC2, EBS, EFS and Amazon FSx
 
-# **Assignments 1- EC2**
+## Assignments 1- EC2
 
 **Problem Statement**: You work for XYZ Corporation. Your corporation wants to launch a new web-based application using AWS Virtual Machines. Configure the resources accordingly for the tasks. 
 
