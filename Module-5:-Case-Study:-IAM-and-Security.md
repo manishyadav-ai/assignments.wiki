@@ -24,3 +24,9 @@
 
 6. Creating and Managing AWS Organizations: 
    * Create an AWS Organization to centrally manage billing, control access, and apply policies across multiple AWS accounts. 
+
+
+![image](https://github.com/user-attachments/assets/757bd7dd-04ff-4f59-92f7-ec821c5fd7a3)
+
+![image](https://github.com/user-attachments/assets/f2cecdd6-9727-4fea-bf1b-69b7d61818b0)
+
