@@ -69,3 +69,35 @@
      * Private subnets (so they don’t go through NAT).
    * Route:
      * pl-68a54001 (S3 prefix list) → S3 endpoint
+
+
+<img width="2255" height="454" alt="image" src="https://github.com/user-attachments/assets/2fd14077-f5ff-4dc8-9fa2-9248e632cace" />
+
+<img width="2232" height="765" alt="image" src="https://github.com/user-attachments/assets/d059dbe4-9a6a-4216-a6c8-b3429a6d4fc5" />
+
+<img width="2244" height="867" alt="image" src="https://github.com/user-attachments/assets/926eab7e-1087-4988-bb9a-806621ff1add" />
+
+<img width="2233" height="449" alt="image" src="https://github.com/user-attachments/assets/3b1abc09-14c8-4ff9-9dc8-a22da6398719" />
+
+<img width="2255" height="462" alt="image" src="https://github.com/user-attachments/assets/3f2e7c09-e58c-4f65-8056-dd6e06899d5f" />
+
+<img width="2254" height="451" alt="image" src="https://github.com/user-attachments/assets/9172755e-cbbb-4340-bb39-f18d7db7ea70" />
+
+<img width="2254" height="405" alt="image" src="https://github.com/user-attachments/assets/c9a096c4-b367-4021-b283-b5609df9e2d8" />
+
+<img width="2248" height="646" alt="image" src="https://github.com/user-attachments/assets/5ebdcffc-6a36-48be-a403-39d62ff9ac09" />
+
+<img width="2255" height="462" alt="image" src="https://github.com/user-attachments/assets/2f657d11-9bd1-4b38-acb5-1129909e77ab" />
+
+<img width="2255" height="454" alt="image" src="https://github.com/user-attachments/assets/3f79aa40-3f90-410c-a034-928755bf0b2c" />
+
+<img width="2213" height="494" alt="image" src="https://github.com/user-attachments/assets/c3a95090-a6f0-4cac-99f7-c2b592b14888" />
+
+<img width="2235" height="587" alt="image" src="https://github.com/user-attachments/assets/a3232fe1-7552-4c4b-9f4a-a0ddfbb25ec4" />
+
+<img width="2240" height="396" alt="image" src="https://github.com/user-attachments/assets/77d92e78-dd3d-4df2-abbe-cb12118b2924" />
+
+<img width="2239" height="401" alt="image" src="https://github.com/user-attachments/assets/2b03c3a2-3f9d-4123-bb43-250db1967132" />
+
+<img width="2244" height="385" alt="image" src="https://github.com/user-attachments/assets/5ccb7fae-11f5-46b1-8fdc-c6b1f3d04ce2" />
+
