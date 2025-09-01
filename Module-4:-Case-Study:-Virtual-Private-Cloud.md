@@ -27,184 +27,114 @@
 **Solution**
 
 1. Create the VPCs
-
-🔹 Go to VPC → Your VPCs → Create VPC
-
-Prod-Net (N. Virginia / us-east-1)
-
-Name: Prod-Net
-
-IPv4 CIDR: 10.10.0.0/16
-
-Dev-Net (N. Virginia / us-east-1)
-
-Name: Dev-Net
-
-IPv4 CIDR: 10.11.0.0/16
-
-Test-Net (Oregon / us-west-2)
-
-Name: Test-Net
-
-IPv4 CIDR: 10.20.0.0/16
+   * Go to VPC → Your VPCs → Create VPC
+   * Prod-Net (N. Virginia / us-east-1)
+     * Name: Prod-Net
+     * IPv4 CIDR: 10.10.0.0/16
+   * Dev-Net (N. Virginia / us-east-1)
+     * Name: Dev-Net
+     * IPv4 CIDR: 10.11.0.0/16
+   * Test-Net (Oregon / us-west-2)
+     * Name: Test-Net
+     * IPv4 CIDR: 10.20.0.0/16
 
 ✅ Validation: If you try to enter 11.11.0.0/16 or 20.20.0.0/16 (non-RFC1918), AWS will block creation.
 
 2. Create Subnets
-Prod-Net (5 subnets)
+   * Prod-Net (5 subnets)
+     * Public-A → 10.10.0.0/20 (AZ us-east-1a)
+     * Public-B → 10.10.16.0/20 (AZ us-east-1b)
+     * Private-App-A → 10.10.32.0/20 (AZ us-east-1a)
+     * Private-App-B → 10.10.48.0/20 (AZ us-east-1b)
+     * Private-DB-ISO → 10.10.64.0/20 (AZ us-east-1c)
 
-Public-A → 10.10.0.0/20 (AZ us-east-1a)
+   * Dev-Net (2 subnets)
+     * Public → 10.11.0.0/20 (AZ us-east-1a)
+     * Private-ISO → 10.11.16.0/20 (AZ us-east-1b)
 
-Public-B → 10.10.16.0/20 (AZ us-east-1b)
-
-Private-App-A → 10.10.32.0/20 (AZ us-east-1a)
-
-Private-App-B → 10.10.48.0/20 (AZ us-east-1b)
-
-Private-DB-ISO → 10.10.64.0/20 (AZ us-east-1c)
-
-Dev-Net (2 subnets)
-
-Public → 10.11.0.0/20 (AZ us-east-1a)
-
-Private-ISO → 10.11.16.0/20 (AZ us-east-1b)
-
-Test-Net (2 subnets)
-
-Public → 10.20.0.0/20 (AZ us-west-2a)
-
-Private-ISO → 10.20.16.0/20 (AZ us-west-2b)
+   * Test-Net (2 subnets)
+     * Public → 10.20.0.0/20 (AZ us-west-2a)
+     * Private-ISO → 10.20.16.0/20 (AZ us-west-2b)
 
 ✅ Validation: Under VPC → Subnets, check that each VPC has ≥2 AZs covered.
 
 3. Attach Internet Gateways
-
-For each VPC:
-
-VPC → Internet Gateways → Create IGW
-
-Attach to Prod, Dev, Test VPCs.
+   * For each VPC:
+     * VPC → Internet Gateways → Create IGW
+     * Attach to Prod, Dev, Test VPCs.
 
 4. Create NAT Gateways (Prod only)
-
-In Prod-Net public subnets (A & B):
-
-VPC → NAT Gateways → Create
-
-Select subnet (Public-A or Public-B)
-
-Allocate an Elastic IP.
+   * In Prod-Net public subnets (A & B):
+     * VPC → NAT Gateways → Create
+     * Select subnet (Public-A or Public-B)
+     * Allocate an Elastic IP.
 
 ✅ Validation: Two NAT GWs show as Available in different AZs.
 
 5. Configure Route Tables
-Prod
+   * Prod
+     * Public-RT (associate with Public-A/B)
+     * Route: 0.0.0.0/0 → IGW
+     * Private-App-RT-A (associate with Private-App-A)
+     * Route: 0.0.0.0/0 → NAT-GW-A
+     * Private-App-RT-B (associate with Private-App-B)
+     * Route: 0.0.0.0/0 → NAT-GW-B
+     * Private-DB-ISO-RT (associate with Private-DB-ISO)
+     * No 0.0.0.0/0 route (keep isolated)
 
-Public-RT (associate with Public-A/B)
+   * Dev
+     * Public-RT (associate with Public)
+     * Route: 0.0.0.0/0 → IGW
+     * Private-ISO-RT (associate with Private-ISO)
+     * Local routes only (will add peering to Test later)
 
-Route: 0.0.0.0/0 → IGW
-
-Private-App-RT-A (associate with Private-App-A)
-
-Route: 0.0.0.0/0 → NAT-GW-A
-
-Private-App-RT-B (associate with Private-App-B)
-
-Route: 0.0.0.0/0 → NAT-GW-B
-
-Private-DB-ISO-RT (associate with Private-DB-ISO)
-
-No 0.0.0.0/0 route (keep isolated)
-
-Dev
-
-Public-RT (associate with Public)
-
-Route: 0.0.0.0/0 → IGW
-
-Private-ISO-RT (associate with Private-ISO)
-
-Local routes only (will add peering to Test later)
-
-Test
-
-Public-RT (associate with Public)
-
-Route: 0.0.0.0/0 → IGW
-
-Private-ISO-RT (associate with Private-ISO)
-
-Local routes only (will add peering to Dev later)
+   * Test
+     * Public-RT (associate with Public)
+     * Route: 0.0.0.0/0 → IGW
+     * Private-ISO-RT (associate with Private-ISO)
+     * Local routes only (will add peering to Dev later)
 
 6. Create VPC Peering (Dev ↔ Test)
-
-In Dev VPC (us-east-1):
-
-VPC → Peering Connections → Create
-
-Requestor: Dev-Net
-
-Accepter: Test-Net (us-west-2)
-
-Switch to Oregon (us-west-2) and accept request.
-
-Update route tables:
-
-In Dev Private-ISO-RT: 10.20.0.0/16 → pcx-dev-test
-
-In Test Private-ISO-RT: 10.11.0.0/16 → pcx-test-dev
+   * In Dev VPC (us-east-1):
+   * VPC → Peering Connections → Create
+     * Requestor: Dev-Net
+     * Accepter: Test-Net (us-west-2)
+     * Switch to Oregon (us-west-2) and accept request.
+     * Update route tables:
+   * In Dev Private-ISO-RT: 10.20.0.0/16 → pcx-dev-test
+   * In Test Private-ISO-RT: 10.11.0.0/16 → pcx-test-dev
 
 ✅ Validation: In Peering Connections, state = Active.
 
 7. Create S3 VPC Endpoints
-
-For each VPC:
-
-VPC → Endpoints → Create Endpoint
-
-Service: com.amazonaws.<region>.s3 (Gateway type)
-
-Attach to private route tables (Prod private-app, Prod private-DB, Dev/Test private-ISO).
+   * For each VPC:
+   * VPC → Endpoints → Create Endpoint
+     * Service: com.amazonaws.<region>.s3 (Gateway type)
+     * Attach to private route tables (Prod private-app, Prod private-DB, Dev/Test private-ISO).
 
 ✅ Validation: Route pl-xxxx → vpce-xxxx auto-added.
 
 8. Security Groups (minimum setup)
-
-ALB-SG (public) → inbound 80/443 from 0.0.0.0/0.
-
-App-SG (private-app) → inbound 80/443 from ALB-SG only.
-
-DB-SG (private-DB-ISO) → inbound 3306 (or DB port) from App-SG only.
-
-Dev/Test private-ISO SGs → allow only intra-VPC traffic or Dev↔Test via peering as required.
+   * ALB-SG (public) → inbound 80/443 from 0.0.0.0/0.
+   * App-SG (private-app) → inbound 80/443 from ALB-SG only.
+   * DB-SG (private-DB-ISO) → inbound 3306 (or DB port) from App-SG only.
+   * Dev/Test private-ISO SGs → allow only intra-VPC traffic or Dev↔Test via peering as required.
 
 9. (Optional) Network ACLs
-
-Public: allow 80/443 inbound, ephemeral outbound.
-
-Private: tighten to only app/db ports.
+   * Public: allow 80/443 inbound, ephemeral outbound.
+   * Private: tighten to only app/db ports.
 
 10. Validation / Testing
-
-Internet Access
-
-From Prod private-app → curl https://ifconfig.me returns NAT IP.
-
-From Prod DB private → same command fails (isolated).
-
-S3 Private Access
-
-From Prod DB private → aws s3 ls s3://yourbucket works (via endpoint, no NAT).
-
-Peering
-
-From Dev private EC2 → ping/SSH to Test private EC2.
-
-Traceroute shows pcx-…, not IGW.
-
-Least Privilege
-
-DB port is not reachable from Internet, only from App-SG.
+    * Internet Access
+      * From Prod private-app → curl https://ifconfig.me returns NAT IP.
+      * From Prod DB private → same command fails (isolated).
+   * S3 Private Access
+     * From Prod DB private → aws s3 ls s3://yourbucket works (via endpoint, no NAT).
+   * Peering
+     * From Dev private EC2 → ping/SSH to Test private EC2.
+     * Traceroute shows pcx-…, not IGW.
+   * Least Privilege
+     * DB port is not reachable from Internet, only from App-SG.
 
 
 <img width="2255" height="454" alt="image" src="https://github.com/user-attachments/assets/2fd14077-f5ff-4dc8-9fa2-9248e632cace" />
