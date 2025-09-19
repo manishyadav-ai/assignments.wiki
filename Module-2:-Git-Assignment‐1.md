@@ -30,8 +30,18 @@
 *  Stage only code and output file and commit them
    *  git add code.txt output.txt
    *  git commit -m "Initial commit with code.txt and output.txt"
-
 <img width="1154" height="492" alt="image" src="https://github.com/user-attachments/assets/d25e9914-b056-4ad0-9399-45eeee9c5567" />
+
+*  Connect with Github (remote repo)
+   *  git remote add origin https://github.com/<your-username>/<repo-name>.git
+
+<img width="1306" height="80" alt="image" src="https://github.com/user-attachments/assets/05e3c3d7-687e-4df5-8295-0daf5186be49" />
+
+*  Push to Github
+  *  git branch -M main
+  *  git push -u origin main
+
+<img width="1304" height="659" alt="image" src="https://github.com/user-attachments/assets/79a9c497-8204-4bbc-9ba7-b464334ce7a6" />
 
 
 
