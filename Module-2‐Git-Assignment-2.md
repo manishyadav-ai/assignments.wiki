@@ -30,7 +30,7 @@
 *  3. In develop branch create develop.txt, do not stage or commit it
    * git checkout develop
    * touch develop.txt
-   * # (do not run git add or git commit here)
+   * (do not run git add or git commit here)
 
 <img width="1577" height="109" alt="image" src="https://github.com/user-attachments/assets/53559c80-ea23-417a-b197-b663521888b6" />
 
