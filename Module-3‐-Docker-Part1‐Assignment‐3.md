@@ -39,3 +39,5 @@
  * curl http://localhost
 
 <img width="2235" height="567" alt="image" src="https://github.com/user-attachments/assets/0f868a95-dcdc-4fc4-9717-c75cf11930ce" />
+
+<img width="2246" height="648" alt="image" src="https://github.com/user-attachments/assets/4bc9a4b3-0d99-40ce-b42f-b0ac1c59d142" />
