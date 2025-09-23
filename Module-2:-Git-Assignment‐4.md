@@ -64,6 +64,4 @@
   * git checkout private
   * git merge master
 
-<img width="1587" height="383" alt="image" src="https://github.com/user-attachments/assets/707139eb-cb43-4133-bde2-c92890e2f3fa" />
 
-<img width="1589" height="1067" alt="image" src="https://github.com/user-attachments/assets/6f499d91-d246-4d0b-b1ca-11318072b818" />
