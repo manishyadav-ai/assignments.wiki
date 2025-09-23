@@ -41,7 +41,6 @@
    * git add f2.txt
    * git commit -m "Add f2.txt in f2 branch"
 
-<img width="1580" height="1252" alt="image" src="https://github.com/user-attachments/assets/776c3c5f-8675-4728-942e-cbee8299c99f" />
 
 *  4. Push all these branches to GitHub
 *  (Replace <your-username> and <repo-name> with your repo URL)
